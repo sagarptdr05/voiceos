@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+.DS_Store
+.claude/
+
+# demo video build artifacts (the final MP4 is kept)
+demo-video/node_modules
+demo-video/out/*
+!demo-video/out/voiceos-demo.mp4

@@ -1,0 +1,12 @@
+01|Meet VOICEOS. An AI command center, where your voice runs the workspace.
+02|Projects, workflows, data, and reports usually live in separate tools. VOICEOS brings them together, behind one command bar.
+03|This is the Command Center. Live metrics, activity trends, and smart insights, all calculated from your real workspace data.
+04|Just speak, or type. Say: create a project called Nexus. It's created instantly, and every screen updates at once.
+05|Here's how it works. The browser turns your speech into text. A local rules engine detects the intent and the details. Then VOICEOS performs a real action, with no API keys and no cloud AI.
+06|Manage every project with search, filters, sorting, and one click status changes.
+07|Analytics turns activity into interactive charts. Switch the date range or category, and the data really changes.
+08|Now, describe a workflow in plain English. VOICEOS builds a real node graph, with a trigger, validation, conditional routing, and outputs. Run a safe local simulation, and watch every step light up.
+09|Drop in any CSV file. It's analyzed right in your browser. Data quality, column profiles, and risk scoring, with clear thresholds for high, medium, and lower risk.
+10|Generate reports from live data, preview them, and print or save them as a PDF.
+11|Private by design. Everything stays in your browser. Fully responsive, from desktop to phone.
+12|VOICEOS. Your workspace. Your voice. Your command.

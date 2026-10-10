@@ -1,0 +1,313 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Design tokens. Accent is switchable at runtime via [data-accent].
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+  --bg: #08090b;
+  --surface: #0f1114;
+  --surface-2: #14171b;
+  --surface-3: #1a1e23;
+  --line: #20242a;
+  --line-strong: #2c3139;
+  --fg: #e8eaee;
+  --muted: #9aa2ae;
+  --faint: #6b7380;
+  --accent: #4fd1b5;
+  --accent-strong: #7ee6cf;
+  --accent-ink: #04130f;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --info: #6aa7ff;
+  --radius: 14px;
+  --pad: 1.25rem;
+}
+:root[data-accent='violet'] {
+  --accent: #a78bfa;
+  --accent-strong: #c4b5fd;
+  --accent-ink: #120a26;
+}
+:root[data-accent='amber'] {
+  --accent: #f5b454;
+  --accent-strong: #fbcf86;
+  --accent-ink: #1f1404;
+}
+:root[data-accent='blue'] {
+  --accent: #6aa7ff;
+  --accent-strong: #9cc4ff;
+  --accent-ink: #06152b;
+}
+:root[data-contrast='high'] {
+  --line: #3a404a;
+  --line-strong: #4b525e;
+  --muted: #c3c9d3;
+  --faint: #9aa2ae;
+}
+:root[data-density='compact'] {
+  --pad: 0.9rem;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-ink: var(--accent-ink);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01', 'tnum';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+@layer components {
+  .card {
+    min-width: 0; /* let grid/flex children shrink so charts never force horizontal scroll */
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .card-pad {
+    padding: var(--pad);
+  }
+  .input {
+    width: 100%;
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--fg);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .input::placeholder {
+    color: var(--faint);
+  }
+  .input:focus {
+    outline: none;
+    border-color: color-mix(in oklab, var(--accent) 70%, var(--line-strong));
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 18%, transparent);
+  }
+  .input[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+  select.input {
+    appearance: none;
+    padding-right: 2rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa2ae' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+  }
+  .label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 0.375rem;
+  }
+  .kbd {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    line-height: 1;
+    padding: 3px 5px;
+    border-radius: 5px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface-2) 0%, var(--surface-3) 50%, var(--surface-2) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+    border-radius: 8px;
+  }
+  .grid-bg {
+    background-image: radial-gradient(color-mix(in oklab, var(--fg) 7%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+.wave-bar {
+  animation: wave 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Reduced motion: honour both the OS preference (when set to system) and the in-app override. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) *,
+  :root:not([data-motion='full']) *::before,
+  :root:not([data-motion='full']) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* React Flow theming */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-stroke: #3b424d;
+  --xy-edge-stroke-selected: var(--accent);
+  --xy-connectionline-stroke: var(--accent);
+  --xy-minimap-background-color: var(--surface);
+  --xy-minimap-mask-background-color: rgba(8, 9, 11, 0.65);
+  --xy-minimap-node-background-color: #2c3139;
+  --xy-controls-button-background-color: var(--surface-2);
+  --xy-controls-button-background-color-hover: var(--surface-3);
+  --xy-controls-button-color: var(--muted);
+  --xy-controls-button-color-hover: var(--fg);
+  --xy-controls-button-border-color: var(--line-strong);
+  --xy-handle-background-color: var(--surface-3);
+  --xy-handle-border-color: var(--muted);
+  --xy-edge-label-background-color: var(--surface-2);
+  --xy-edge-label-color: var(--muted);
+  --xy-attribution-background-color: transparent;
+}
+.react-flow__attribution a {
+  color: var(--faint) !important;
+}
+.react-flow__controls {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  box-shadow: none !important;
+}
+.react-flow__minimap {
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  overflow: hidden;
+}
+.react-flow__edge.animated path {
+  stroke: var(--accent);
+}
+
+/* Recharts polish */
+.recharts-cartesian-axis-tick-value {
+  fill: var(--faint);
+  font-size: 11px;
+}
+.recharts-legend-item-text {
+  color: var(--muted) !important;
+  font-size: 12px;
+}
+.recharts-tooltip-cursor {
+  fill: color-mix(in oklab, var(--fg) 5%, transparent);
+}
+
+/* ---------------------------------------------------------------------------
+   Print: the report is rendered into a portal (#report-print-root) attached to <body>.
+   During printing the app shell is removed and only that portal is shown on white paper.
+   --------------------------------------------------------------------------- */
+#report-print-root {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+  html,
+  body {
+    height: auto !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+  #root {
+    display: none !important;
+  }
+  #report-print-root {
+    display: block !important;
+  }
+  #report-print-root tr {
+    break-inside: avoid;
+  }
+  #report-print-root h2 {
+    break-after: avoid;
+  }
+}

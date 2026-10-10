@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07080a"/>
+      <stop offset="0.55" stop-color="#0d1114"/>
+      <stop offset="1" stop-color="#0b0a14"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.22" cy="0.35" r="0.5">
+      <stop offset="0" stop-color="#4fd1b5" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#4fd1b5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.85" cy="0.8" r="0.5">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ee6cf"/>
+      <stop offset="1" stop-color="#4fd1b5"/>
+    </linearGradient>
+    <linearGradient id="os" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7ee6cf"/>
+      <stop offset="1" stop-color="#4fd1b5"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#e8eaee" fill-opacity="0.07"/>
+    </pattern>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <style>
+      .b { transform-box: fill-box; transform-origin: center; animation: wave 1.2s ease-in-out infinite; }
+      .b2 { animation-delay: .15s } .b3 { animation-delay: .3s } .b4 { animation-delay: .45s } .b5 { animation-delay: .6s }
+      @keyframes wave { 0%,100% { transform: scaleY(.45) } 50% { transform: scaleY(1) } }
+      .ring { transform-box: fill-box; transform-origin: center; animation: ring 3s ease-out infinite; }
+      .ring2 { animation-delay: 1s } .ring3 { animation-delay: 2s }
+      @keyframes ring { 0% { transform: scale(.6); opacity: .55 } 100% { transform: scale(2.4); opacity: 0 } }
+      .sweep { animation: sweep 5s linear infinite; }
+      @keyframes sweep { 0% { transform: translateX(-400px) } 100% { transform: translateX(1700px) } }
+      .caret { animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0 } }
+      .eq rect { transform-box: fill-box; transform-origin: bottom; animation: eq 0.9s ease-in-out infinite; }
+      @keyframes eq { 0%,100% { transform: scaleY(.3) } 50% { transform: scaleY(1) } }
+    </style>
+  </defs>
+
+  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#dots)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#glowA)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#glowB)"/>
+  <rect class="sweep" x="0" y="0" width="160" height="360" fill="#4fd1b5" fill-opacity="0.05" transform="skewX(-20)"/>
+
+  <!-- pulsing rings behind logo -->
+  <g transform="translate(190 180)">
+    <circle class="ring" r="70" fill="none" stroke="#4fd1b5" stroke-width="2"/>
+    <circle class="ring ring2" r="70" fill="none" stroke="#4fd1b5" stroke-width="2"/>
+    <circle class="ring ring3" r="70" fill="none" stroke="#4fd1b5" stroke-width="2"/>
+  </g>
+
+  <!-- logo tile -->
+  <g transform="translate(120 110)">
+    <rect width="140" height="140" rx="38" fill="#14171b" stroke="#2c3139" stroke-width="2"/>
+    <rect x="34" y="40" width="72" height="60" fill="#4fd1b5" opacity="0.25" filter="url(#soft)"/>
+    <rect class="b"    x="31"  y="56" width="10" height="28" rx="5" fill="url(#bar)"/>
+    <rect class="b b2" x="49"  y="44" width="10" height="52" rx="5" fill="url(#bar)"/>
+    <rect class="b b3" x="65"  y="30" width="10" height="80" rx="5" fill="url(#bar)"/>
+    <rect class="b b4" x="81"  y="44" width="10" height="52" rx="5" fill="url(#bar)"/>
+    <rect class="b b5" x="99"  y="56" width="10" height="28" rx="5" fill="url(#bar)"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="320" y="178" font-size="92" font-weight="800" letter-spacing="10" fill="#e8eaee">VOICE<tspan fill="url(#os)">OS</tspan></text>
+  <text x="324" y="226" font-size="30" font-weight="500" fill="#9aa2ae">Your workspace. <tspan fill="#e8eaee">Your voice.</tspan> <tspan fill="#4fd1b5">Your command.</tspan></text>
+
+  <!-- command bar -->
+  <g transform="translate(324 256)">
+    <rect width="620" height="56" rx="16" fill="#0f1114" stroke="#4fd1b5" stroke-opacity="0.55" stroke-width="1.5"/>
+    <circle cx="30" cy="28" r="17" fill="#4fd1b5"/>
+    <path d="M26 20a4 4 0 0 1 8 0v8a4 4 0 0 1-8 0z M22 27a8 8 0 0 0 16 0 M30 35v4" fill="none" stroke="#04130f" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="62" y="36" font-size="21" fill="#e8eaee">“Create a workflow that validates incoming data…”</text>
+    <rect class="caret" x="548" y="17" width="2.5" height="23" fill="#4fd1b5"/>
+    <g class="eq" transform="translate(562 16)" fill="#4fd1b5">
+      <rect x="0" y="0" width="4" height="24" rx="2"/>
+      <rect x="8" y="0" width="4" height="24" rx="2" style="animation-delay:.2s"/>
+      <rect x="16" y="0" width="4" height="24" rx="2" style="animation-delay:.4s"/>
+      <rect x="24" y="0" width="4" height="24" rx="2" style="animation-delay:.1s"/>
+      <rect x="32" y="0" width="4" height="24" rx="2" style="animation-delay:.3s"/>
+    </g>
+  </g>
+
+  <!-- feature pills -->
+  <g font-size="17" font-weight="600">
+    <g transform="translate(1000 92)"><rect width="230" height="40" rx="20" fill="#4fd1b5" fill-opacity="0.1" stroke="#4fd1b5" stroke-opacity="0.5"/><text x="115" y="26" text-anchor="middle" fill="#4fd1b5">🎙  Voice-first</text></g>
+    <g transform="translate(1000 144)"><rect width="230" height="40" rx="20" fill="#a78bfa" fill-opacity="0.1" stroke="#a78bfa" stroke-opacity="0.5"/><text x="115" y="26" text-anchor="middle" fill="#a78bfa">⚡  Visual workflows</text></g>
+    <g transform="translate(1000 196)"><rect width="230" height="40" rx="20" fill="#f5b454" fill-opacity="0.1" stroke="#f5b454" stroke-opacity="0.5"/><text x="115" y="26" text-anchor="middle" fill="#f5b454">📊  Risk analytics</text></g>
+    <g transform="translate(1000 248)"><rect width="230" height="40" rx="20" fill="#4ade80" fill-opacity="0.1" stroke="#4ade80" stroke-opacity="0.5"/><text x="115" y="26" text-anchor="middle" fill="#4ade80">🔒  100% local</text></g>
+  </g>
+</svg>
